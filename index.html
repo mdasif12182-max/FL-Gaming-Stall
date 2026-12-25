@@ -2,7 +2,11 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#02030a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>FL Gaming Stall</title>
 <meta name="description" content="FL Gaming Stall: ক্রিয়েটররা গেম পোস্ট করে, প্লেয়াররা ফ্রিতে ব্রাউজারে খেলে।">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;800&display=swap" rel="stylesheet">
@@ -57,6 +61,18 @@ input,textarea{border-color:#19e3ff;border-radius:4px}
 .card{background:#0a1028;color:#fff;border:2px solid #19e3ff;border-radius:6px;box-shadow:0 0 16px #19e3ff55}
 .note{border-radius:4px;background:#ffd21f;color:#111}
 iframe{border-color:#19e3ff;border-radius:4px}
+/* মোবাইল */
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.card{cursor:pointer}
+.btn{min-height:44px}
+#player{height:100vh;height:100dvh;bottom:auto;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+iframe{min-height:0}
+body.playing{overflow:hidden}
+#install{display:block;margin:12px auto 0}
+@media (hover:none){.side:hover{transform:none;filter:none}.side:active{transform:scale(.97);filter:brightness(1.3)}}
+@media (max-width:360px){.home{gap:10px;padding:0 10px}.side b{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.petal{display:none}}
 </style>
 </head>
@@ -72,7 +88,7 @@ iframe{border-color:#19e3ff;border-radius:4px}
 <g fill="#ffd21f"><path d="M20 690h8v14h-8zM190 600h8v14h-8zM215 640h8v14h-8zM330 650h8v14h-8zM450 560h8v14h-8zM470 620h8v14h-8zM560 640h8v14h-8zM745 590h8v14h-8zM770 660h8v14h-8z"/></g>
 </svg>
 
-<header><h1 id="logo">⚡ FL Gaming Stall ⚡</h1><p>বানাও। খেলো। রাজত্ব করো!</p></header>
+<header><h1 id="logo">⚡ FL Gaming Stall ⚡</h1><p>বানাও। খেলো। রাজত্ব করো!</p><button class="btn" id="install" hidden>📲 অ্যাপ ইনস্টল করো</button></header>
 
 <section class="home" id="home">
 <button class="side" id="goC"></button>
@@ -99,11 +115,9 @@ iframe{border-color:#19e3ff;border-radius:4px}
 </section>
 </main>
 
-<div id="player" hidden><button class="btn" id="close">✕ বন্ধ করো</button><iframe id="frame" sandbox="allow-scripts" title="গেম"></iframe></div>
+<div id="player" hidden><button class="btn" id="close">✕ বন্ধ করো</button><iframe id="frame" sandbox="allow-scripts allow-modals allow-pointer-lock" title="গেম"></iframe></div>
 
 <script src="config.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 
@@ -115,38 +129,68 @@ $('#goP').innerHTML=logo('#19e3ff','<path d="M70 68h60c24 0 36 34 36 56 0 24-24 
 for(let i=0;i<22;i++){const p=document.createElement('span');p.className='petal';p.style.cssText=`left:${Math.random()*100}vw;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*12}s`;document.body.append(p)}
 
 // দুটি ডেমো গেম
-const wrap=(body,js)=>`<meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font-family:sans-serif;text-align:center;background:#070b1c;color:#fff;touch-action:manipulation">${body}<script>${js}<\/script>`;
+const wrap=(body,js)=>`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="user-select:none;-webkit-user-select:none;font-family:sans-serif;text-align:center;background:#070b1c;color:#fff;touch-action:manipulation">${body}<script>${js}<\/script>`;
 const demos=[
-{name:'বজ্র ধরো',author:'FL Gaming Stall',icon:'⚡',code:wrap('<h2>৩০ সেকেন্ডে যত পারো ⚡ ধরো</h2><p id="s"></p><button id="b" style="position:absolute;font-size:52px;background:none;border:0;left:40%;top:50%">⚡</button>',"let n=0,t=30;const show=()=>s.textContent='স্কোর: '+n+' | সময়: '+t;b.onclick=()=>{if(t>0){n++;b.style.left=Math.random()*75+'%';b.style.top=25+Math.random()*60+'%';show()}};setInterval(()=>{if(t>0){t--;show()}},1000);show()")},
-{name:'জোড়া মেলাও',author:'FL Gaming Stall',icon:'🃏',code:wrap('<h2>জোড়া মেলাও</h2><p id="s">চাল: 0</p><div id="g" style="display:grid;grid-template-columns:repeat(4,70px);gap:8px;justify-content:center"></div>',"let a=[...'⚡🍡🦊🎏🍙⛩️'.match(/\\p{Extended_Pictographic}\\uFE0F?/gu)];a=a.concat(a).sort(()=>Math.random()-.5);let o=[],m=0,d=0;a.forEach(e=>{const c=document.createElement('button');c.style.cssText='height:70px;font-size:32px';c.textContent='?';c.onclick=()=>{if(o.length>1||c.textContent!='?')return;c.textContent=e;o.push(c);if(o.length<2)return;s.textContent='চাল: '+(++m);if(o[0].textContent==o[1].textContent){o=[];if(++d==6)s.textContent='জিতেছ! চাল: '+m}else setTimeout(()=>{o.forEach(x=>x.textContent='?');o=[]},700)};g.append(c)})")}
+{name:'বজ্র ধরো',author:'FL Gaming Stall',icon:'⚡',code:wrap('<h2>৩০ সেকেন্ডে যত পারো ⚡ ধরো</h2><p id="s"></p><button id="b" style="position:absolute;font-size:52px;background:none;border:0;left:40%;top:50%">⚡</button>',"let n=0,t=30;const show=()=>s.textContent='স্কোর: '+n+' | সময়: '+t;b.onclick=()=>{if(t>0){n++;const y=s.getBoundingClientRect().bottom+8;b.style.left=Math.random()*Math.max(0,innerWidth-b.offsetWidth)+'px';b.style.top=y+Math.random()*Math.max(0,innerHeight-y-b.offsetHeight-8)+'px';show()}};setInterval(()=>{if(t>0){t--;show()}},1000);show()")},
+{name:'জোড়া মেলাও',author:'FL Gaming Stall',icon:'🃏',code:wrap('<h2>জোড়া মেলাও</h2><p id="s">চাল: 0</p><div id="g" style="display:grid;grid-template-columns:repeat(4,minmax(0,70px));gap:8px;justify-content:center"></div>',"let a=[...'⚡🍡🦊🎏🍙⛩️'.match(/\\p{Extended_Pictographic}\\uFE0F?/gu)];a=a.concat(a).sort(()=>Math.random()-.5);let o=[],m=0,d=0;a.forEach(e=>{const c=document.createElement('button');c.style.cssText='height:70px;font-size:32px;padding:0';c.textContent='?';c.onclick=()=>{if(o.length>1||c.textContent!='?')return;c.textContent=e;o.push(c);if(o.length<2)return;s.textContent='চাল: '+(++m);if(o[0].textContent==o[1].textContent){o=[];if(++d==6)s.textContent='জিতেছ! চাল: '+m}else setTimeout(()=>{o.forEach(x=>x.textContent='?');o=[]},700)};g.append(c)})")}
 ];
 
 let db=null,posted=[];
-try{if(window.FIREBASE_CONFIG){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore()}}catch(e){console.error(e)}
-const readLocal=()=>{try{return JSON.parse(localStorage.getItem('games'))||[]}catch{return[]}};
-if(db)db.collection('games').orderBy('time','desc').limit(60).onSnapshot(q=>{posted=q.docs.map(d=>d.data());render()},()=>{$('#local').hidden=false;$('#local').textContent='অনলাইন গেম লোড হয়নি। Firebase সেটিং দেখো।'});
-else{posted=readLocal();$('#local').hidden=false}
+const valid=g=>g&&typeof g.name==='string'&&typeof g.author==='string'&&typeof g.code==='string';
+const readLocal=()=>{try{const l=JSON.parse(localStorage.getItem('games'));return Array.isArray(l)?l.filter(valid):[]}catch{return[]}};
+const note=t=>{$('#local').hidden=false;if(t)$('#local').textContent=t};
+const loadScript=src=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=no;document.head.append(x)});
+const useLocal=t=>{posted=readLocal();note(t);render()};
+
+// Firebase শুধু config থাকলেই লোড হয়
+async function connect(){
+if(!window.FIREBASE_CONFIG)return useLocal();
+try{
+const base='https://www.gstatic.com/firebasejs/10.12.2/';
+await loadScript(base+'firebase-app-compat.js');await loadScript(base+'firebase-firestore-compat.js');
+firebase.initializeApp(window.FIREBASE_CONFIG);db=firebase.firestore();
+db.collection('games').orderBy('time','desc').limit(60).onSnapshot(q=>{posted=q.docs.map(d=>d.data()).filter(valid);render()},()=>note('অনলাইন গেম লোড হয়নি। Firebase সেটিং দেখো।'));
+}catch(e){console.error(e);useLocal('অনলাইনে যুক্ত হওয়া যায়নি। এখন লোকাল মোড চলছে।')}
+}
+
+// sandbox-এর ভেতরে localStorage বন্ধ থাকে, তাই অস্থায়ী বিকল্প দেওয়া হয় যাতে গেম ভেঙে না যায়
+const shim='<script>for(const k of["localStorage","sessionStorage"]){try{window[k].length}catch(e){const m=new Map;Object.defineProperty(window,k,{configurable:true,value:{getItem:n=>m.has(String(n))?m.get(String(n)):null,setItem:(n,v)=>{m.set(String(n),String(v))},removeItem:n=>{m.delete(String(n))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}}<\/script>';
+const prepare=code=>{const m=code.match(/<head(\s[^>]*)?>/i)||code.match(/<!doctype[^>]*>/i);const i=m?m.index+m[0].length:0;return code.slice(0,i)+shim+code.slice(i)};
+
+function play(g){
+if(!$('#player').hidden)return;
+const f=$('#frame').cloneNode();f.srcdoc=prepare(g.code);f.onload=()=>f.focus();
+$('#player').hidden=false;$('#frame').replaceWith(f);document.body.classList.add('playing');
+history.pushState({game:true},'');
+}
+function stop(){$('#player').hidden=true;const f=$('#frame').cloneNode();f.removeAttribute('srcdoc');$('#frame').replaceWith(f);document.body.classList.remove('playing')}
 
 function render(){
-const q=$('#search').value.toLowerCase();$('#grid').textContent='';
+const q=$('#search').value.trim().toLowerCase();$('#grid').textContent='';
 [...posted,...demos].filter(g=>g.name.toLowerCase().includes(q)).forEach(g=>{
 const c=document.createElement('div');c.className='card';
 for(const[tag,text]of[['i',g.icon||'🎮'],['h3',g.name],['p','বানিয়েছে: '+g.author]]){const el=document.createElement(tag);el.textContent=text;c.append(el)}
-const b=document.createElement('button');b.className='btn';b.textContent='▶ খেলো';b.onclick=()=>{$('#frame').srcdoc=g.code;$('#player').hidden=false};c.append(b);$('#grid').append(c)})}
+const b=document.createElement('button');b.className='btn';b.textContent='▶ খেলো';c.onclick=()=>play(g);c.append(b);$('#grid').append(c)})}
 
 function route(){const h=location.hash.slice(1);for(const id of['home','creators','players'])$('#'+id).hidden=id!==(h==='creators'||h==='players'?h:'home');scrollTo(0,0)}
 $('#goC').onclick=()=>location.hash='creators';$('#goP').onclick=()=>location.hash='players';
 $('#logo').onclick=()=>location.hash='';document.querySelectorAll('.back').forEach(b=>b.onclick=()=>location.hash='');
-onhashchange=route;route();render();
+onhashchange=route;
+if(history.state&&history.state.game)history.replaceState(null,'');
+route();render();connect();
 $('#search').oninput=render;
-$('#close').onclick=()=>{$('#player').hidden=true;$('#frame').srcdoc=''};
+$('#close').onclick=()=>history.state&&history.state.game?history.back():stop();
+// ফোনের ব্যাক বাটনে শুধু গেম বন্ধ হবে
+addEventListener('popstate',()=>{if(!(history.state&&history.state.game))stop()});
 
 $('#form').onsubmit=async e=>{
 e.preventDefault();const msg=$('#msg'),f=$('#file').files[0];
-const code=f?await f.text():$('#code').value;
+let code;
+try{code=f?await f.text():$('#code').value}catch{return msg.textContent='ফাইলটা পড়া যায়নি, আবার বেছে নাও।'}
 const name=$('#name').value.trim(),author=$('#author').value.trim();
 if(!name||!author||!code.trim())return msg.textContent='নাম আর গেম ফাইল বা কোড দাও।';
 if(new Blob([code]).size>700000)return msg.textContent='গেমটা ৭০০ KB-এর বেশি।';
+if(db&&!navigator.onLine)return msg.textContent='ইন্টারনেট সংযোগ নেই, পরে চেষ্টা করো।';
 $('#send').disabled=true;msg.textContent='পাঠানো হচ্ছে...';
 const game={name,author,code,time:Date.now()};
 try{
@@ -155,6 +199,13 @@ else{const list=[game,...posted];localStorage.setItem('games',JSON.stringify(lis
 e.target.reset();render();msg.textContent='🎉 পোস্ট হয়েছে! প্লেয়ার্স-এ দেখো।';
 }catch(x){msg.textContent='পোস্ট হয়নি, আবার চেষ্টা করো।'}
 $('#send').disabled=false};
+
+// PWA
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('service-worker.js').catch(console.error);
+let installEvent=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('#install').hidden=false});
+$('#install').onclick=async()=>{if(!installEvent)return;const e=installEvent;installEvent=null;$('#install').hidden=true;await e.prompt()};
+addEventListener('appinstalled',()=>$('#install').hidden=true);
 </script>
 </body>
 </html>
