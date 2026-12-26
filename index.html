@@ -7,8 +7,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>FL Gaming Stall</title>
-<meta name="description" content="FL Gaming Stall: ক্রিয়েটররা গেম পোস্ট করে, প্লেয়াররা ফ্রিতে ব্রাউজারে খেলে।">
+<title>Apple Gaming Stall 10</title>
+<meta name="description" content="Apple Gaming Stall 10: ক্রিয়েটররা গেম পোস্ট করে, প্লেয়াররা ফ্রিতে ব্রাউজারে খেলে।">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -88,7 +88,7 @@ body.playing{overflow:hidden}
 <g fill="#ffd21f"><path d="M20 690h8v14h-8zM190 600h8v14h-8zM215 640h8v14h-8zM330 650h8v14h-8zM450 560h8v14h-8zM470 620h8v14h-8zM560 640h8v14h-8zM745 590h8v14h-8zM770 660h8v14h-8z"/></g>
 </svg>
 
-<header><h1 id="logo">⚡ FL Gaming Stall ⚡</h1><p>বানাও। খেলো। রাজত্ব করো!</p><button class="btn" id="install" hidden>📲 অ্যাপ ইনস্টল করো</button></header>
+<header><h1 id="logo">⚡ Apple Gaming Stall 10 ⚡</h1><p>বানাও। খেলো। রাজত্ব করো!</p><button class="btn" id="install" hidden>📲 অ্যাপ ইনস্টল করো</button></header>
 
 <section class="home" id="home">
 <button class="side" id="goC"></button>
@@ -117,7 +117,18 @@ body.playing{overflow:hidden}
 
 <div id="player" hidden><button class="btn" id="close">✕ বন্ধ করো</button><iframe id="frame" sandbox="allow-scripts allow-modals allow-pointer-lock" title="গেম"></iframe></div>
 
-<script src="config.js"></script>
+<script>
+// Firebase Console → Project settings → Your apps → SDK setup → Config
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDoUZd6A5exl9ExidN54Zj2_RHgVsmJAGw",
+  authDomain: "fl-gaming-stall.firebaseapp.com",
+  projectId: "fl-gaming-stall",
+  storageBucket: "fl-gaming-stall.firebasestorage.app",
+  messagingSenderId: "294728098154",
+  appId: "1:294728098154:web:49c6ba218e8c561c324513",
+  measurementId: "G-3Z1CPRPW38"
+};
+</script>
 <script>
 const $=s=>document.querySelector(s);
 
@@ -131,26 +142,46 @@ for(let i=0;i<22;i++){const p=document.createElement('span');p.className='petal'
 // দুটি ডেমো গেম
 const wrap=(body,js)=>`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="user-select:none;-webkit-user-select:none;font-family:sans-serif;text-align:center;background:#070b1c;color:#fff;touch-action:manipulation">${body}<script>${js}<\/script>`;
 const demos=[
-{name:'বজ্র ধরো',author:'FL Gaming Stall',icon:'⚡',code:wrap('<h2>৩০ সেকেন্ডে যত পারো ⚡ ধরো</h2><p id="s"></p><button id="b" style="position:absolute;font-size:52px;background:none;border:0;left:40%;top:50%">⚡</button>',"let n=0,t=30;const show=()=>s.textContent='স্কোর: '+n+' | সময়: '+t;b.onclick=()=>{if(t>0){n++;const y=s.getBoundingClientRect().bottom+8;b.style.left=Math.random()*Math.max(0,innerWidth-b.offsetWidth)+'px';b.style.top=y+Math.random()*Math.max(0,innerHeight-y-b.offsetHeight-8)+'px';show()}};setInterval(()=>{if(t>0){t--;show()}},1000);show()")},
-{name:'জোড়া মেলাও',author:'FL Gaming Stall',icon:'🃏',code:wrap('<h2>জোড়া মেলাও</h2><p id="s">চাল: 0</p><div id="g" style="display:grid;grid-template-columns:repeat(4,minmax(0,70px));gap:8px;justify-content:center"></div>',"let a=[...'⚡🍡🦊🎏🍙⛩️'.match(/\\p{Extended_Pictographic}\\uFE0F?/gu)];a=a.concat(a).sort(()=>Math.random()-.5);let o=[],m=0,d=0;a.forEach(e=>{const c=document.createElement('button');c.style.cssText='height:70px;font-size:32px;padding:0';c.textContent='?';c.onclick=()=>{if(o.length>1||c.textContent!='?')return;c.textContent=e;o.push(c);if(o.length<2)return;s.textContent='চাল: '+(++m);if(o[0].textContent==o[1].textContent){o=[];if(++d==6)s.textContent='জিতেছ! চাল: '+m}else setTimeout(()=>{o.forEach(x=>x.textContent='?');o=[]},700)};g.append(c)})")}
+{name:'বজ্র ধরো',author:'Apple Gaming Stall 10',icon:'⚡',code:wrap('<h2>৩০ সেকেন্ডে যত পারো ⚡ ধরো</h2><p id="s"></p><button id="b" style="position:absolute;font-size:52px;background:none;border:0;left:40%;top:50%">⚡</button>',"let n=0,t=30;const show=()=>s.textContent='স্কোর: '+n+' | সময়: '+t;b.onclick=()=>{if(t>0){n++;const y=s.getBoundingClientRect().bottom+8;b.style.left=Math.random()*Math.max(0,innerWidth-b.offsetWidth)+'px';b.style.top=y+Math.random()*Math.max(0,innerHeight-y-b.offsetHeight-8)+'px';show()}};setInterval(()=>{if(t>0){t--;show()}},1000);show()")},
+{name:'জোড়া মেলাও',author:'Apple Gaming Stall 10',icon:'🃏',code:wrap('<h2>জোড়া মেলাও</h2><p id="s">চাল: 0</p><div id="g" style="display:grid;grid-template-columns:repeat(4,minmax(0,70px));gap:8px;justify-content:center"></div>',"let a=[...'⚡🍡🦊🎏🍙⛩️'.match(/\\p{Extended_Pictographic}\\uFE0F?/gu)];a=a.concat(a).sort(()=>Math.random()-.5);let o=[],m=0,d=0;a.forEach(e=>{const c=document.createElement('button');c.style.cssText='height:70px;font-size:32px;padding:0';c.textContent='?';c.onclick=()=>{if(o.length>1||c.textContent!='?')return;c.textContent=e;o.push(c);if(o.length<2)return;s.textContent='চাল: '+(++m);if(o[0].textContent==o[1].textContent){o=[];if(++d==6)s.textContent='জিতেছ! চাল: '+m}else setTimeout(()=>{o.forEach(x=>x.textContent='?');o=[]},700)};g.append(c)})")}
 ];
 
-let db=null,posted=[];
+let db=null,auth=null,posted=[],onlineReady=false;
 const valid=g=>g&&typeof g.name==='string'&&typeof g.author==='string'&&typeof g.code==='string';
 const readLocal=()=>{try{const l=JSON.parse(localStorage.getItem('games'));return Array.isArray(l)?l.filter(valid):[]}catch{return[]}};
 const note=t=>{$('#local').hidden=false;if(t)$('#local').textContent=t};
+const setStatus=(t)=>{const el=$('#local');el.hidden=false;el.textContent=t};
 const loadScript=src=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=no;document.head.append(x)});
 const useLocal=t=>{posted=readLocal();note(t);render()};
 
-// Firebase শুধু config থাকলেই লোড হয়
+// Firebase config থাকলে Auth + Firestore অনলাইন মোড চালু হয়।
 async function connect(){
-if(!window.FIREBASE_CONFIG)return useLocal();
+const cfg=window.FIREBASE_CONFIG;
+if(!cfg||!cfg.apiKey||cfg.apiKey==='PASTE_API_KEY_HERE'||!cfg.projectId||cfg.projectId==='YOUR_PROJECT_ID'||!cfg.appId||cfg.appId==='PASTE_APP_ID_HERE'){
+  useLocal('⚠️ Firebase Config এখনো বসানো হয়নি। আপাতত পোস্ট শুধু এই ব্রাউজারে থাকবে।');
+  return;
+}
 try{
-const base='https://www.gstatic.com/firebasejs/10.12.2/';
-await loadScript(base+'firebase-app-compat.js');await loadScript(base+'firebase-firestore-compat.js');
-firebase.initializeApp(window.FIREBASE_CONFIG);db=firebase.firestore();
-db.collection('games').orderBy('time','desc').limit(60).onSnapshot(q=>{posted=q.docs.map(d=>d.data()).filter(valid);render()},()=>note('অনলাইন গেম লোড হয়নি। Firebase সেটিং দেখো।'));
-}catch(e){console.error(e);useLocal('অনলাইনে যুক্ত হওয়া যায়নি। এখন লোকাল মোড চলছে।')}
+  setStatus('☁️ Firebase সার্ভারে যুক্ত হচ্ছে...');
+  const base='https://www.gstatic.com/firebasejs/10.12.2/';
+  await loadScript(base+'firebase-app-compat.js');
+  await loadScript(base+'firebase-auth-compat.js');
+  await loadScript(base+'firebase-firestore-compat.js');
+  if(!firebase.apps.length)firebase.initializeApp(cfg);
+  auth=firebase.auth();db=firebase.firestore();
+  // Analytics লোড না হলেও (যেমন ad blocker) গেম পোস্ট ও খেলা চলবে
+  if(cfg.measurementId)loadScript(base+'firebase-analytics-compat.js').then(()=>firebase.analytics()).catch(e=>console.warn('Analytics:',e));
+  await auth.signInAnonymously();
+  onlineReady=true;
+  db.collection('games').orderBy('time','desc').limit(60).onSnapshot(q=>{
+    posted=q.docs.map(d=>({id:d.id,...d.data()})).filter(valid);
+    setStatus('🟢 অনলাইন সার্ভার চালু — সবার গেম এখানে দেখা যাবে।');
+    render();
+  },err=>{console.error('Firestore read:',err);setStatus('❌ গেম লোড হয়নি। Firestore Rules ও Database সেটিং পরীক্ষা করো। ('+err.code+')');});
+}catch(e){
+  console.error('Firebase connection:',e);onlineReady=false;
+  setStatus('❌ Firebase-এ যুক্ত হওয়া যায়নি। Config, Anonymous Authentication এবং Firestore সেটিং পরীক্ষা করো। ('+(e.code||'network')+')');
+}
 }
 
 // sandbox-এর ভেতরে localStorage বন্ধ থাকে, তাই অস্থায়ী বিকল্প দেওয়া হয় যাতে গেম ভেঙে না যায়
@@ -190,14 +221,15 @@ try{code=f?await f.text():$('#code').value}catch{return msg.textContent='ফা�
 const name=$('#name').value.trim(),author=$('#author').value.trim();
 if(!name||!author||!code.trim())return msg.textContent='নাম আর গেম ফাইল বা কোড দাও।';
 if(new Blob([code]).size>700000)return msg.textContent='গেমটা ৭০০ KB-এর বেশি।';
-if(db&&!navigator.onLine)return msg.textContent='ইন্টারনেট সংযোগ নেই, পরে চেষ্টা করো।';
+if(window.FIREBASE_CONFIG&&db&&!navigator.onLine)return msg.textContent='ইন্টারনেট সংযোগ নেই, পরে চেষ্টা করো।';
+if(window.FIREBASE_CONFIG&&(!db||!onlineReady))return msg.textContent='Firebase সার্ভার প্রস্তুত নয়। Config ও Firebase সেটিং ঠিক করে আবার চেষ্টা করো।';
 $('#send').disabled=true;msg.textContent='পাঠানো হচ্ছে...';
 const game={name,author,code,time:Date.now()};
 try{
-if(db)await db.collection('games').add(game);
+if(db&&onlineReady)await db.collection('games').add(game);
 else{const list=[game,...posted];localStorage.setItem('games',JSON.stringify(list));posted=list}
-e.target.reset();render();msg.textContent='🎉 পোস্ট হয়েছে! প্লেয়ার্স-এ দেখো।';
-}catch(x){msg.textContent='পোস্ট হয়নি, আবার চেষ্টা করো।'}
+e.target.reset();render();msg.textContent=db&&onlineReady?'🎉 পোস্ট হয়েছে! প্লেয়ার্স-এ দেখো।':'⚠️ অনলাইনে যায়নি! শুধু এই ফোনে সেভ হয়েছে। config.js আপলোড হয়েছে কিনা দেখো।';
+}catch(x){console.error('Post:',x);msg.textContent='পোস্ট হয়নি, আবার চেষ্টা করো। ('+(x.code||x.name)+')'}
 $('#send').disabled=false};
 
 // PWA

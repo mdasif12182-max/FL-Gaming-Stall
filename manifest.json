@@ -1,0 +1,17 @@
+{
+  "name": "Apple Gaming Stall 10",
+  "short_name": "Apple Gaming 10",
+  "description": "ক্রিয়েটররা গেম পোস্ট করে, প্লেয়াররা ফ্রিতে ব্রাউজারে খেলে।",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#02030a",
+  "theme_color": "#02030a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
