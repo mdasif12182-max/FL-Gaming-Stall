@@ -117,18 +117,7 @@ body.playing{overflow:hidden}
 
 <div id="player" hidden><button class="btn" id="close">✕ বন্ধ করো</button><iframe id="frame" sandbox="allow-scripts allow-modals allow-pointer-lock" title="গেম"></iframe></div>
 
-<script>
-// Firebase Console → Project settings → Your apps → SDK setup → Config
-window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDoUZd6A5exl9ExidN54Zj2_RHgVsmJAGw",
-  authDomain: "fl-gaming-stall.firebaseapp.com",
-  projectId: "fl-gaming-stall",
-  storageBucket: "fl-gaming-stall.firebasestorage.app",
-  messagingSenderId: "294728098154",
-  appId: "1:294728098154:web:49c6ba218e8c561c324513",
-  measurementId: "G-3Z1CPRPW38"
-};
-</script>
+<script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 
@@ -177,10 +166,10 @@ try{
     posted=q.docs.map(d=>({id:d.id,...d.data()})).filter(valid);
     setStatus('🟢 অনলাইন সার্ভার চালু — সবার গেম এখানে দেখা যাবে।');
     render();
-  },err=>{console.error('Firestore read:',err);setStatus('❌ গেম লোড হয়নি। Firestore Rules ও Database সেটিং পরীক্ষা করো। ('+err.code+')');});
+  },err=>{console.error('Firestore read:',err);setStatus('❌ গেম লোড হয়নি। Firestore Rules ও Database সেটিং পরীক্ষা করো।');});
 }catch(e){
   console.error('Firebase connection:',e);onlineReady=false;
-  setStatus('❌ Firebase-এ যুক্ত হওয়া যায়নি। Config, Anonymous Authentication এবং Firestore সেটিং পরীক্ষা করো। ('+(e.code||'network')+')');
+  setStatus('❌ Firebase-এ যুক্ত হওয়া যায়নি। Config, Anonymous Authentication এবং Firestore সেটিং পরীক্ষা করো।');
 }
 }
 
@@ -228,8 +217,8 @@ const game={name,author,code,time:Date.now()};
 try{
 if(db&&onlineReady)await db.collection('games').add(game);
 else{const list=[game,...posted];localStorage.setItem('games',JSON.stringify(list));posted=list}
-e.target.reset();render();msg.textContent=db&&onlineReady?'🎉 পোস্ট হয়েছে! প্লেয়ার্স-এ দেখো।':'⚠️ অনলাইনে যায়নি! শুধু এই ফোনে সেভ হয়েছে। config.js আপলোড হয়েছে কিনা দেখো।';
-}catch(x){console.error('Post:',x);msg.textContent='পোস্ট হয়নি, আবার চেষ্টা করো। ('+(x.code||x.name)+')'}
+e.target.reset();render();msg.textContent='🎉 পোস্ট হয়েছে! প্লেয়ার্স-এ দেখো।';
+}catch(x){msg.textContent='পোস্ট হয়নি, আবার চেষ্টা করো।'}
 $('#send').disabled=false};
 
 // PWA

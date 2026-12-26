@@ -1,6 +1,6 @@
 // নেটওয়ার্ক আগে (আপডেট সাথে সাথে পৌঁছায়), ইন্টারনেট না থাকলে ক্যাশ থেকে
 const PREFIX = 'fl-gaming-stall-';
-const CACHE = PREFIX + 'v5';
+const CACHE = PREFIX + 'v4';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.json',
   'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png'];
 const EXTERNAL = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
